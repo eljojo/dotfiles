@@ -283,6 +283,17 @@ in
   system.defaults.dock.wvous-tl-corner = 2; # Top left corner → Mission Control
   system.defaults.dock.wvous-bl-corner = 4; # Bottom left screen corner → Desktop
 
+  # Post-quantum key exchange first in every ssh client on the Mac, root's
+  # (nix-daemon remote builds) included. macOS's /etc/ssh/crypto/apple.conf,
+  # included by 100-macos.conf, sets `KexAlgorithms ^ecdh-sha2-nistp256`, so
+  # any server that offers P-256 got it (github.com did). ssh keeps the first
+  # value it reads, and ssh_config.d is read in name order, so this must sort
+  # before 100-macos.conf. `^` only reorders: every fallback stays.
+  # Why P-256 is out: docs/pqc-inventory.md in ~/code/lisa (2026-12-03).
+  environment.etc."ssh/ssh_config.d/000-pqc-kex.conf".text = ''
+    KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+  '';
+
   environment.variables.EDITOR = "nvim";
 
   # Expose nix PATH to GUI apps (Neovide, etc.)
