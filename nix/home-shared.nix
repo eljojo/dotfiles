@@ -24,7 +24,9 @@ in
     pkgs.go
     pkgs.comma
     pkgs.fortune
-    pkgs.silver-searcher
+    # NixOS 26.11 removed silver-searcher for its fork, which 26.05 (the Mac's
+    # nixpkgs) doesn't have yet; both install `ag`.
+    (pkgs.silver-searcher-ng or pkgs.silver-searcher)
   ];
 
   home.shellAliases = {
