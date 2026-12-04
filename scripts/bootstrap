@@ -104,28 +104,31 @@ success "nix-darwin configuration applied"
 # SSH key
 # ============================================
 info "Checking SSH key..."
-if [ ! -f "$HOME/.ssh/id_ed25519" ]; then
+if [ ! -f "$HOME/.ssh/id_ecdsa" ]; then
   echo "  Generating new SSH key..."
   mkdir -p ~/.ssh
-  ssh-keygen -t ed25519 -a 100 -C "$(whoami)@$(hostname -s)"
+  # P-521, not ed25519: since the 2026-12-02 NSA advisory, 256-bit curves
+  # (Ed25519, P-256) are suspected weakened; P-521 is still on its approved list
+  # and works with GitHub and every host. ML-DSA once the Mac's ssh interoperates.
+  ssh-keygen -t ecdsa -b 521 -a 100 -C "$(whoami)@$(hostname -s)"
 
   cat > ~/.ssh/config << 'EOF'
 Host *
   AddKeysToAgent yes
   UseKeychain yes
-  IdentityFile ~/.ssh/id_ed25519
+  IdentityFile ~/.ssh/id_ecdsa
 EOF
 
   if [ "$(uname -s)" == "Darwin" ]; then
-    ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+    ssh-add --apple-use-keychain ~/.ssh/id_ecdsa
   else
-    ssh-add ~/.ssh/id_ed25519
+    ssh-add ~/.ssh/id_ecdsa
   fi
 
   echo ""
   echo "  Your new public key:"
   echo ""
-  cat ~/.ssh/id_ed25519.pub
+  cat ~/.ssh/id_ecdsa.pub
   echo ""
   success "SSH key generated"
 else
