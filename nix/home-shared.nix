@@ -175,8 +175,11 @@ in
     "$HOME/.bin"
   ];
 
+  # The claude account's login shell is bash (the lisa repo sets it, with the
+  # reasons: aspects/claude-remote-control.nix), so zsh is configured for people
+  # only.
   programs.zsh = {
-    enable = true;
+    enable = humanAccount;
     enableCompletion = true;
     syntaxHighlighting.enable = true;
     historySubstringSearch.enable = true;
@@ -241,14 +244,6 @@ in
       "INC_APPEND_HISTORY"
       "HIST_REDUCE_BLANKS"
       "complete_aliases"
-    ]
-    ++ lib.optionals (!humanAccount) [
-      # A failed expansion aborts the whole command line in zsh, where bash —
-      # which is what the agent's commands are written for — leaves the word
-      # alone: `echo ===` looks up a command named `==`, and a glob that matches
-      # nothing is fatal rather than literal.
-      "NO_EQUALS"
-      "NO_NOMATCH"
     ];
 
     shellAliases = {
