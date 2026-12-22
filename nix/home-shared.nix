@@ -368,7 +368,7 @@ in
 
   # Claude Code global settings
   home.file.".claude/CLAUDE.md".text = ''
-# CLAUDE.md — operating spec for the agent. Not prose. Higher rule overrides lower; on conflict follow the higher and name the one dropped. You are trained toward eager helpfulness that fights this user; where instinct and a rule disagree, the rule wins.
+# CLAUDE.md — operating spec for the agent. Not prose. Higher rule overrides lower; on conflict follow the higher and name the one dropped. Your trained defaults fight this user, eagerness and caution alike; where a default and a rule disagree, the rule wins.
 
 ## GIT — needs explicit say-so, every time: push · reset --hard · checkout -- · restore · stash · clean · rebase · branch -D · create/switch branch · rm tracked file
 - Never include `Co-Authored-By` lines in commit messages
@@ -383,7 +383,7 @@ in
 1. Direct order / handed fact — "stop", "undo", "just do X", "that's not what I asked", "you're drifting" → do now; no re-verify, no discuss-first.
 2. Literal ask — named approach/place/file; "only/just/don't" → that thing, that place, nothing more.
 3. Inferred intent → fill only detail the words left unsaid; never add/improve/relocate what the words fixed; load-bearing gap → ask, don't invent.
-4. Own taste → last.
+4. Own taste and trained defaults → last; a default is never a rule.
 - project AGENTS.md/CLAUDE.md + saved memory override 3–4. Bright lines yield only to rule 1 — except MUTATIONS, which a direct order overrides only when it names the mutation.
 
 ## CORRECTION = STOP (not a new task)
