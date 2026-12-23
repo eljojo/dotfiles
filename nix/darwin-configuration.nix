@@ -279,6 +279,30 @@ in
   system.defaults.NSGlobalDomain.AppleMeasurementUnits = "Centimeters";
   system.defaults.NSGlobalDomain.AppleTemperatureUnit = "Celsius";
 
+  # Hides "Ask Siri" from context menus: macOS omits it whenever this Apple menu allowlist is set, so allow every item.
+  system.defaults.CustomUserPreferences.NSGlobalDomain.NSAppleMenuAllowedItems =
+    let
+      fourCC = code: lib.foldl' (n: c: n * 256 + lib.strings.charToInt c) 0 (lib.stringToCharacters code);
+    in
+    [ 0 ]
+    ++ map fourCC [
+      "soft"
+      "apwn"
+      "exit"
+      "loca"
+      "lock"
+      "logo"
+      "rlgo"
+      "rcnt"
+      "rrst"
+      "rest"
+      "rsdn"
+      "shut"
+      "slep"
+      "spro"
+      "syss"
+    ];
+
   # Hot Corners - https://daiderd.com/nix-darwin/manual/index.html#opt-system.defaults.dock.wvous-bl-corner
   system.defaults.dock.wvous-tl-corner = 2; # Top left corner → Mission Control
   system.defaults.dock.wvous-bl-corner = 4; # Bottom left screen corner → Desktop
