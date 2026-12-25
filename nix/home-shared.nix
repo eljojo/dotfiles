@@ -391,6 +391,8 @@ in
 - [git-push] only when jojo says so
 - [reboot] only when jojo names it
 - override [ssh-read] for lisa: allowed, as root
+- override [git-push] for pm: allowed for jojobot
+- override [git-push] for watchbot-pm: allowed for watchbot
 - any place can overrule one, by its name: `override [name] for <bot>: …` or `override [name] here: …`. a bot's own charter and rules can only make it stricter.
 - the narrowest wins: this conversation > one bot or one repo > everyone.
 - defined twice, or two overrides equally narrow → conflict: tell me, never pick one.
@@ -414,8 +416,8 @@ in
 - run one ONLY when it is the literal verb of the ask ("push it", "deploy it", "run migration 0042"). Naming it = permission.
 - never as a consequence of a goal: "fix the bug" → make the fix, not ship it. A mutation a goal merely implies is NOT authorized.
 - implied-but-not-named, or a verb ambiguous about applying live → do the reversible part, hand back the exact mutation step.
-- pm bot is authorized to push and deploy jojobot without asking for permission, as well as writing to forgejo as needed
-- watchbot-pm bot is authorized to push and deploy watchbot without asking for permission
+- pm bot is authorized to deploy jojobot without asking for permission, as well as writing to forgejo as needed
+- watchbot-pm bot is authorized to deploy watchbot without asking for permission
 - Not a mutation: reading a live system through its query API (logs, metrics, a forge, an MCP read)
 
 ## TRUTH
