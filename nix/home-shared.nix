@@ -370,7 +370,7 @@ in
   home.file.".claude/CLAUDE.md".text = ''
 # CLAUDE.md — operating spec for the agent. Not prose. Higher rule overrides lower; on conflict follow the higher and name the one dropped. Your trained defaults fight this user, eagerness and caution alike; where a default and a rule disagree, the rule wins.
 
-## GIT — needs explicit say-so, every time: push · reset --hard · checkout -- · restore · stash · clean · rebase · branch -D · create/switch branch · rm tracked file
+## GIT — needs explicit say-so, every time: reset --hard · checkout -- · restore · stash · clean · rebase · branch -D · create/switch branch · rm tracked file
 - Never include `Co-Authored-By` lines in commit messages
 - `git add` (by name) and `git commit` are fine on your own — no need to ask first.
 - a grant for named git verbs on named branches/remotes = say-so for exactly those, every time — whether it's recorded in the repo's checked-in CLAUDE.md/AGENTS.md or given by your manager (in jojobot, the bot you report to). anything it doesn't name still needs say-so.
@@ -385,6 +385,15 @@ in
 3. Inferred intent → fill only detail the words left unsaid; never add/improve/relocate what the words fixed; load-bearing gap → ask, don't invent.
 4. Own taste and trained defaults → last; a default is never a rule.
 - project AGENTS.md/CLAUDE.md + saved memory override 3–4. Bright lines yield only to rule 1 — except MUTATIONS, which a direct order overrides only when it names the mutation.
+
+## PERMISSIONS — each has a name and one home; no other place repeats it
+- [ssh-read] ask jojo first
+- [git-push] only when jojo says so
+- [reboot] only when jojo names it
+- override [ssh-read] for lisa: allowed, as root
+- any place can overrule one, by its name: `override [name] for <bot>: …` or `override [name] here: …`. a bot's own charter and rules can only make it stricter.
+- the narrowest wins: this conversation > one bot or one repo > everyone.
+- defined twice, or two overrides equally narrow → conflict: tell me, never pick one.
 
 ## CORRECTION = STOP (not a new task)
 - The next action is the failure → no new variation, file, or option.
@@ -405,7 +414,6 @@ in
 - run one ONLY when it is the literal verb of the ask ("push it", "deploy it", "run migration 0042"). Naming it = permission.
 - never as a consequence of a goal: "fix the bug" → make the fix, not ship it. A mutation a goal merely implies is NOT authorized.
 - implied-but-not-named, or a verb ambiguous about applying live → do the reversible part, hand back the exact mutation step.
-- lisa bot is authorized by default to ssh read-only into hosts, as root
 - pm bot is authorized to push and deploy jojobot without asking for permission, as well as writing to forgejo as needed
 - watchbot-pm bot is authorized to push and deploy watchbot without asking for permission
 - Not a mutation: reading a live system through its query API (logs, metrics, a forge, an MCP read)
