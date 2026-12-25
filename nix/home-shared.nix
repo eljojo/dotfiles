@@ -396,13 +396,7 @@ in
 - [reboot] only when jojo names it
 - [remote-write] only when jojo names it
 - [secrets] never open/decrypt/print a secret or `.env`; get key names from `.env.example`
-- override [ssh-read] for lisa: allowed, as root
-- override [git-push] for pm: allowed for jojobot
-- override [deploy] for pm: allowed for jojobot
-- override [remote-write] for pm: allowed for forgejo, as needed
-- override [git-push] for watchbot-pm: allowed for watchbot
-- override [deploy] for watchbot-pm: allowed for watchbot
-- any place can overrule one, by its name: `override [name] for <bot>: …` or `override [name] here: …`. a bot's own charter and rules can only make it stricter.
+- any place can overrule one, by its name: `override [name] for the <bot> bot: …` or `override [name] here: …`. one bot's override lives in the repo it works from, never here, and covers that bot only: no other bot, no machine of the same name. a bot's own charter and rules can only make it stricter.
 - the narrowest wins: this conversation > one bot or one repo > everyone.
 - defined twice, or two overrides equally narrow → conflict: tell me, never pick one.
 
