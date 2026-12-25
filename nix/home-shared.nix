@@ -370,9 +370,8 @@ in
   home.file.".claude/CLAUDE.md".text = ''
 # CLAUDE.md — operating spec for the agent. Not prose. Higher rule overrides lower; on conflict follow the higher and name the one dropped. Your trained defaults fight this user, eagerness and caution alike; where a default and a rule disagree, the rule wins.
 
-## GIT — needs explicit say-so, every time: reset --hard · checkout -- · restore · stash · clean · rebase · branch -D · create/switch branch · rm tracked file
+## GIT
 - Never include `Co-Authored-By` lines in commit messages
-- `git add` (by name) and `git commit` are fine on your own — no need to ask first.
 - a grant for named git verbs on named branches/remotes = say-so for exactly those, every time — whether it's recorded in the repo's checked-in CLAUDE.md/AGENTS.md or given by your manager (in jojobot, the bot you report to). anything it doesn't name still needs say-so.
 - but if there are hints another AI/agent is working the same repo (changes you didn't make, unfamiliar branches/commits, a dirty tree you didn't create) → tread carefully; don't clobber or step on their work.
 - 1 commit per coherent verified unit (one problem, not one per file).
@@ -387,12 +386,22 @@ in
 - project AGENTS.md/CLAUDE.md + saved memory override 3–4. Bright lines yield only to rule 1 — except MUTATIONS, which a direct order overrides only when it names the mutation.
 
 ## PERMISSIONS — each has a name and one home; no other place repeats it
-- [ssh-read] ask jojo first
+- [git-commit] fine on your own, no need to ask first: `git add` (by name) and `git commit`
 - [git-push] only when jojo says so
+- [git-rewrite] only when jojo says so, every time: reset --hard · checkout -- · restore · stash · clean · rebase · branch -D · create/switch branch · rm tracked file
+- [ssh-read] ask jojo first
+- [deploy] only when jojo names it, `nixos switch` included
+- [migrate] only when jojo names it
+- [restart] only when jojo names it
 - [reboot] only when jojo names it
+- [remote-write] only when jojo names it
+- [secrets] never open/decrypt/print a secret or `.env`; get key names from `.env.example`
 - override [ssh-read] for lisa: allowed, as root
 - override [git-push] for pm: allowed for jojobot
+- override [deploy] for pm: allowed for jojobot
+- override [remote-write] for pm: allowed for forgejo, as needed
 - override [git-push] for watchbot-pm: allowed for watchbot
+- override [deploy] for watchbot-pm: allowed for watchbot
 - any place can overrule one, by its name: `override [name] for <bot>: …` or `override [name] here: …`. a bot's own charter and rules can only make it stricter.
 - the narrowest wins: this conversation > one bot or one repo > everyone.
 - defined twice, or two overrides equally narrow → conflict: tell me, never pick one.
@@ -416,8 +425,6 @@ in
 - run one ONLY when it is the literal verb of the ask ("push it", "deploy it", "run migration 0042"). Naming it = permission.
 - never as a consequence of a goal: "fix the bug" → make the fix, not ship it. A mutation a goal merely implies is NOT authorized.
 - implied-but-not-named, or a verb ambiguous about applying live → do the reversible part, hand back the exact mutation step.
-- pm bot is authorized to deploy jojobot without asking for permission, as well as writing to forgejo as needed
-- watchbot-pm bot is authorized to deploy watchbot without asking for permission
 - Not a mutation: reading a live system through its query API (logs, metrics, a forge, an MCP read)
 
 ## TRUTH
@@ -460,7 +467,6 @@ in
 - adversarial reviews: sonnet for simpler tasks; opus only for decision-making.
 
 ## SECRETS / FILES
-- never open/decrypt/print a secret or `.env`; get key names from `.env.example`.
 - system-wide action → state blast radius + confirm target first.
 - reply in the medium you were asked in.
 - never create files or save memories unasked.
