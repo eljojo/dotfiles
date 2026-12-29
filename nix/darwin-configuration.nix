@@ -238,7 +238,7 @@ in
     "syncthing"
     "discord"
     "signal"
-    "vlc"
+    # "vlc"
     "vorta"
   ];
 
