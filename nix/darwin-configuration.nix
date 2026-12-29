@@ -15,6 +15,7 @@ in
   imports = [
     ./distributed-builds.nix
     ./r2d2-mount.nix
+    ./file-lists.nix
     inputs.komorebi.darwinModules.komorebi-render
   ];
 
