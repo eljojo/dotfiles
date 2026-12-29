@@ -1,9 +1,4 @@
-{
-  pkgs,
-  lib,
-  hostName,
-  ...
-}:
+{ pkgs, ... }:
 
 # Every night this Mac lists its files and sends the list to nelly and bart, for the Files
 # pages of lab.eljojo.net. What is listed, and how, is all in the lisa repository, which
@@ -38,7 +33,7 @@ let
   '';
   installed = "/usr/local/libexec/file-lists";
 in
-lib.mkIf (hostName == "jojo-m1") {
+{
   # Not replaced when it is there: macOS would forget what it was allowed.
   system.activationScripts.postActivation.text = ''
     if [ ! -e ${installed} ]; then
