@@ -72,6 +72,7 @@ in
         pkgs.nodejs
         pkgs.ragenix
         pkgs.gh
+        pkgs.forgejo-cli
         pkgs.nix-output-monitor
         unstable.yt-dlp
         #unstable.macvim
