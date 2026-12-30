@@ -35,7 +35,10 @@ let
 in
 {
   # Not replaced when it is there: macOS would forget what it was allowed.
-  system.activationScripts.postActivation.text = ''
+  # GOTCHA: not postActivation, which comes after the jobs are loaded. A job whose
+  # program is missing when it is loaded ends with 78 (EX_CONFIG), and launchd doesn't
+  # start it again until it is unloaded.
+  system.activationScripts.extraActivation.text = ''
     if [ ! -e ${installed} ]; then
       mkdir -p ${dirOf installed}
       install -m 755 -o root -g wheel ${launcher}/bin/file-lists ${installed}
